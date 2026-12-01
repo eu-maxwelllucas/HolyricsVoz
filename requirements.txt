@@ -1,0 +1,6 @@
+vosk
+sounddevice
+requests
+thefuzz[speedup]
+keyboard
+pyinstaller
