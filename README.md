@@ -16,3 +16,34 @@ Script em Python utilizando **Vosk** (reconhecimento de voz offline) integrado �
 2. Baixe o modelo em português **`vosk-model-small-pt-0.3`** no [site oficial do Vosk](https://alphacephei.com), extraia e renomeie a pasta para `model` na raiz do projeto.
 3. Renomeie `config.example.ini` para `config.ini` e insira o **Token** da API Local do seu Holyrics.
 4. Execute `python HolyricsVoz.py` (ou gere o `.exe` com PyInstaller).
+
+## Estrutura de Pastas
+
+### 1. Ambiente de Desenvolvimento (Python)
+Para rodar o código-fonte diretamente pelo terminal, organize os arquivos desta forma:
+
+```text
+HolyricsVoz/
+├── HolyricsVoz.py          # Script principal de reconhecimento e integração
+├── Holyrics.bat            # Atalho para iniciar o Holyrics + Voz juntos
+├── config.ini              # Suas configurações locais (Token, porta, microfone)
+├── config.example.ini      # Modelo de configuração de exemplo
+├── requirements.txt        # Dependências do Python
+└── model/                  # Modelo acústico PT-BR do Vosk (vosk-model-small-pt-0.3)
+    ├── ivector/
+    ├── Gr.fst
+    ├── HCLr.fst
+    └── final.mdl
+```
+
+### 2. Versão Compilada (Executável `.exe`)
+Após gerar o executável com o PyInstaller (`dist/HolyricsVoz/`), garanta que o `config.ini` e a pasta `model` estejam ao lado do `.exe`:
+
+```text
+dist/HolyricsVoz/
+├── HolyricsVoz.exe         # Executável independente
+├── config.ini              # Arquivo de configuração editável
+├── _internal/              # Bibliotecas empacotadas pelo PyInstaller
+└── model/                  # Pasta do modelo Vosk PT-BR
+```
+
